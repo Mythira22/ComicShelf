@@ -12,6 +12,14 @@ public class ComicBook {
         this.price = price;
         this.isRead = isRead;
     }
+
+    public String getTitle() {
+        return title;
+    }
+    public String getIsbnNumber() {
+        return isbn_number;
+    }
+
     @Override
     public String toString() {
         return"Title: " + title + "\nAuthor: "+ author + "\nISBN: " + isbn_number + "\nPrice: " + price + "\nIsRead: " + isRead + "\n";

@@ -1,5 +1,5 @@
-public class MarvelShelf {
-    private static class Node{
+public class Shelf {
+    protected static class Node{
         ComicBook comicBook;
         Node next;
         Node(ComicBook comicBook){
@@ -7,9 +7,9 @@ public class MarvelShelf {
             this.next = null;
         }
     }
-    private  Node head;
+    protected Node head;
 
-    public MarvelShelf(){
+    public Shelf(){
         this.head = null;
     }
 
@@ -26,6 +26,27 @@ public class MarvelShelf {
             current.next = newNode;
         }
 
+    }
+    //Remove the book
+    public void removeBook(String keyword){
+        if (this.head == null){
+            System.out.println("Shelf is empty");
+            return;
+        }
+        Node current = this.head;
+        if (this.head.comicBook.getTitle().equalsIgnoreCase(keyword) || this.head.comicBook.getIsbnNumber().equalsIgnoreCase(keyword)){
+            this.head = this.head.next;
+            return;
+        }
+        while (current.next != null){
+            if (current.next.comicBook.getTitle().equalsIgnoreCase(keyword) || current.next.comicBook.getIsbnNumber().equalsIgnoreCase(keyword)){
+                current.next = current.next.next;
+                return;
+            }
+            current = current.next;
+            System.out.println("Book not found: " + keyword);
+
+        }
     }
 
     public void printShelf(){
