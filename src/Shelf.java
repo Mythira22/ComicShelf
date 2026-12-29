@@ -48,6 +48,20 @@ public class Shelf {
 
         }
     }
+    public ComicBook findBook(String keyword){
+        if (this.head == null){
+            System.out.println("Shelf is empty");
+            return null;
+        }
+        Node current = this.head;
+        while (current != null){
+            if (current.comicBook.getTitle().equalsIgnoreCase(keyword)  || current.comicBook.getIsbnNumber().equalsIgnoreCase(keyword)){
+                return current.comicBook;
+            }
+            current = current.next;
+        }
+        return null;
+    }
 
     public void printShelf(){
         if (this.head == null){

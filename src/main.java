@@ -11,8 +11,15 @@ public class main {
         shelf.removeBook("Daredevil:Sarı");
         shelf.removeBook("Daredevil Punisher");
 
+
         System.out.println("===After Operations===\n");
 
+        ComicBook found = shelf.findBook("Batman:Bitmeyen Cadılar Bayramı");
+        if (found != null) {
+            System.out.println("The book has been found: " + found.getTitle() + "\n");
+        }else{
+            System.out.println("The book has NOT been found\n");
+        }
         shelf.printShelf();
 
     }
